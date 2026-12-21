@@ -1,0 +1,69 @@
+name: PK Tuner 버그 제보
+description: PK 빈도·성공률, 적용 대상, 설정 창, 게임 튕김, 설치 문제를 제보합니다.
+title: "[버그] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        설정 창 아래 [기록 폴더]에서 문제가 생긴 날의 파일과 (게임 폴더)\BepInEx\LogOutput.log 를 함께 올려 주세요. GitHub는 첨부하는 순간 공개로 올라가므로, 파일 안에 이름·폴더 경로가 있으면 먼저 가려 주세요.
+  - type: input
+    id: mod-version
+    attributes:
+      label: 모드 버전
+      description: "예: v0.1.0 (설정 창 머리 막대에 표시)"
+    validations:
+      required: true
+  - type: dropdown
+    id: store
+    attributes:
+      label: 게임 판
+      options:
+        - Steam
+        - PC 게임패스(Xbox 앱)
+        - 기타
+    validations:
+      required: true
+  - type: input
+    id: game-version
+    attributes:
+      label: FM27 버전
+      description: 게임 메인 메뉴나 설정에 표시되는 버전
+    validations:
+      required: true
+  - type: textarea
+    id: engine-mods
+    attributes:
+      label: 함께 쓰는 모드
+      description: (게임 폴더)\BepInEx\plugins 폴더 안의 목록. 게임 엔진을 고치는 모드(성장·경기 엔진·능력치 등)는 꼭 적어 주세요.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 어디에서 생긴 문제인가요?
+      options:
+        - 빈도가 설정과 다름
+        - 성공률이 설정과 다름
+        - 골키퍼 움직임
+        - 적용 대상(우리 팀·상대 팀)
+        - 설정 창·단축키(안 열림, 화면 깨짐, 클릭 안 됨)
+        - '지금은 PK를 조절하지 못해요'로 나옴
+        - 게임이 튕김(꺼짐)
+        - 설치·업데이트
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 생긴 일과 기대한 동작
+      description: 게임 안 날짜와 경기, 설정한 숫자를 같이 적어 주시면 기록에서 찾기 쉽습니다.
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 스크린샷과 기록 파일
+      description: 이 칸에 끌어다 놓아 주세요.
+    validations:
+      required: false
