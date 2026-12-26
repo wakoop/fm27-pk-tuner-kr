@@ -5,12 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        설정 창 아래 [기록 폴더]에서 문제가 생긴 날의 파일과 (게임 폴더)\BepInEx\LogOutput.log 를 함께 올려 주세요. GitHub는 첨부하는 순간 공개로 올라가므로, 파일 안에 이름·폴더 경로가 있으면 먼저 가려 주세요.
+        첨부하면 바로 공개될 수 있습니다. 진단 ZIP과 화면을 먼저 확인하고 개인 정보는 가려 주세요. 세이브와 전체 게임 로그는 올리지 마세요. 게임이 열리지 않아 확인할 수 없는 버전이나 항목은 모름으로 적어 주세요.
   - type: input
     id: mod-version
     attributes:
       label: 모드 버전
-      description: "예: v0.1.0 (설정 창 머리 막대에 표시)"
+      description: "예: v0.2.0"
     validations:
       required: true
   - type: dropdown
@@ -30,6 +30,13 @@ body:
       description: 게임 메인 메뉴나 설정에 표시되는 버전
     validations:
       required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 실행 환경
+      description: Windows 버전과 BepInEx 버전을 적어 주세요. 확인할 수 없으면 모름으로 적어 주세요.
+    validations:
+      required: true
   - type: textarea
     id: engine-mods
     attributes:
@@ -47,23 +54,26 @@ body:
         - 골키퍼 움직임
         - 적용 대상(우리 팀·상대 팀)
         - 설정 창·단축키(안 열림, 화면 깨짐, 클릭 안 됨)
-        - '지금은 PK를 조절하지 못해요'로 나옴
+        - ‘지금은 PK를 조절하지 못해요’로 나옴
         - 게임이 튕김(꺼짐)
         - 설치·업데이트
         - 기타
     validations:
       required: true
   - type: textarea
-    id: behavior
+    id: steps
     attributes:
-      label: 생긴 일과 기대한 동작
-      description: 게임 안 날짜와 경기, 설정한 숫자를 같이 적어 주시면 기록에서 찾기 쉽습니다.
+      label: 재현 순서와 예상한 동작, 실제로 발생한 문제
+      description: 경기 문제라면 게임 안 날짜, PK 종류, 설정값, 적용 대상, 승부차기 여부와 몇 번째 킥이었는지도 알려 주세요.
     validations:
       required: true
   - type: textarea
-    id: attachments
+    id: screenshot
     attributes:
-      label: 스크린샷과 기록 파일
-      description: 이 칸에 끌어다 놓아 주세요.
-    validations:
-      required: false
+      label: 스크린샷
+      description: 개인 정보를 가린 화면을 끌어다 놓아 주세요.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 진단 ZIP
+      description: 최신 ZIP(0.2.0 이상)을 새 폴더에 풀고 Report_PK.cmd로 만든 진단 ZIP을 열어 본 뒤 첨부해 주세요. 구판 설치기는 재설치가 됩니다. 만들 수 없다면 오류 문구만 적어 주세요.
